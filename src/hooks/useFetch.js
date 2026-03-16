@@ -5,6 +5,7 @@ export function useFetch(fetchFn, deps = []) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Wrap fetchFn with useCallback and include fetchFn and any additional deps
   const execute = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -16,9 +17,9 @@ export function useFetch(fetchFn, deps = []) {
     } finally {
       setLoading(false);
     }
+  }, [fetchFn, ...deps]); // ✅ include fetchFn and spread additional dependencies
 
-  }, deps);
-
+  // Run on mount or when execute changes
   useEffect(() => {
     execute();
   }, [execute]);
