@@ -16,6 +16,7 @@ export function useFetch(fetchFn, deps = []) {
     } finally {
       setLoading(false);
     }
+
   }, deps);
 
   useEffect(() => {

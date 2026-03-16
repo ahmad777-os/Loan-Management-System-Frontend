@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loanService } from "../../app/api";
-import { Card, Button, Alert, Input, Select, Textarea } from "../../components/ui/UI";
+import { Card, Alert, Select } from "../../components/ui/UI";
 import "./ApplyLoan.css";
 
 const LOAN_TYPES = ["personal", "business", "education", "housing", "agriculture", "other"];
@@ -14,7 +14,7 @@ export default function ApplyLoan() {
     tenureMonths: "12",
     purpose: "",
   });
-  const [error,   setError]   = useState("");
+  const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -22,12 +22,14 @@ export default function ApplyLoan() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(""); setSuccess(""); setLoading(true);
+    setError("");
+    setSuccess("");
+    setLoading(true);
     try {
       const res = await loanService.apply({
         ...form,
         amountRequested: Number(form.amountRequested),
-        tenureMonths:    Number(form.tenureMonths),
+        tenureMonths: Number(form.tenureMonths),
       });
       setSuccess(`Loan application ${res.data.loan.loanNumber} submitted successfully!`);
       setTimeout(() => navigate("/my-loans"), 2000);
@@ -40,8 +42,6 @@ export default function ApplyLoan() {
 
   return (
     <div className="apl-page">
-
-      {/* ── Page Header ── */}
       <div className="apl-header">
         <p className="apl-header__eyebrow">New Application</p>
         <h1 className="apl-header__title">Apply for a Loan</h1>
@@ -52,15 +52,12 @@ export default function ApplyLoan() {
 
       <div className="apl-divider" />
 
-      {/* ── Form Card ── */}
       <div className="apl-layout">
         <Card>
           <form className="apl-form" onSubmit={handleSubmit}>
-
-            <Alert type="error"   message={error} />
+            <Alert type="error" message={error} />
             <Alert type="success" message={success} />
 
-            {/* Loan Type */}
             <div className="apl-field">
               <Select
                 label="Loan Type"
@@ -77,7 +74,6 @@ export default function ApplyLoan() {
               </Select>
             </div>
 
-            {/* Amount & Tenure */}
             <div className="apl-row">
               <div className="apl-field">
                 <label className="apl-label">Amount (Rs)</label>
@@ -110,7 +106,6 @@ export default function ApplyLoan() {
               </div>
             </div>
 
-            {/* Purpose */}
             <div className="apl-field">
               <label className="apl-label">Purpose</label>
               <textarea
@@ -126,7 +121,6 @@ export default function ApplyLoan() {
               <p className="apl-hint apl-hint--right">{form.purpose.length}/500</p>
             </div>
 
-            {/* Info Banner */}
             <div className="apl-info-banner">
               <div className="apl-info-banner__icon">0%</div>
               <div>
@@ -138,7 +132,6 @@ export default function ApplyLoan() {
               </div>
             </div>
 
-            {/* Actions */}
             <div className="apl-actions">
               <button
                 type="button"
@@ -152,16 +145,12 @@ export default function ApplyLoan() {
                 className="apl-btn apl-btn--primary"
                 disabled={loading}
               >
-                {loading ? (
-                  <span className="apl-spinner" />
-                ) : "Submit Application"}
+                {loading ? <span className="apl-spinner" /> : "Submit Application"}
               </button>
             </div>
-
           </form>
         </Card>
 
-        {/* ── Side Guide ── */}
         <aside className="apl-guide">
           <p className="apl-guide__heading">Before you apply</p>
           <ul className="apl-guide__list">

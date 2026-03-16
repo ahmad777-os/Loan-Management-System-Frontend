@@ -17,7 +17,7 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      const data = await login(form);
+      await login(form);
       navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
